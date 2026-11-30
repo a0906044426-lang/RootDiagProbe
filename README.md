@@ -1,18 +1,19 @@
-# RootDiagProbe - Android 臨時 Root 相容性診斷探針
+# RootDiagProbe - Android Temp Root & KSU Diagnostic Tool
 
-一款專為 Android 玩機社群設計的輕量級診斷工具（支援繁體中文、英文、日文）。
-在嘗試使用免解鎖「臨時 Root（Temp Root）」提權工具（如手雷圖示類提權程式）之前，先幫你快速檢測設備環境，避免盲目執行導致報錯或閃退！
+A lightweight diagnostic utility designed for Android enthusiasts and modders (supports English, Traditional Chinese, and Japanese). 
 
-## ✨ 主要功能
-* **臨時 Root 可行性評估**：自動分析系統核心版本（Kernel）、Android 版本與安全性修補日期，直接判定目前設備是否具備使用臨時 Root 的條件。
-* **背景跳轉即時監控**：支援「跳桌面開啟目標 App，2 秒後自動拉回前景偵測」，方便在觸發提權工具的瞬間驗證 `uid=0` 與 SELinux 狀態是否成功切換。
-* **底層環境一覽**：完整顯示裝置型號、支援架構（ABI）、`su` 與 `KernelSU (ksud)` 路徑狀態。
+Before attempting to run bootloader-locked **Temporary Root (Temp Root)** exploit tools, use **RootDiagProbe** to pre-check your device environment and avoid unnecessary crashes, bootloops, or execution errors.
 
-## 📥 如何下載與使用
-1. 點擊右側的 **[Releases](../../releases)** 頁面，下載最新版的 `.apk` 檔案並安裝。
-2. 開啟 App 即可查看目前系統環境與最終診斷結果。
-3. 若需配合提權工具測試，點擊「開始監控」並於 2 秒內切換至目標 App，程式將自動返回並更新提權狀態。
+## ✨ Key Features
+* **Temp Root Compatibility Assessment**: Automatically inspects your Linux Kernel version (`uname -r`), Android API level, and Security Patch date to determine whether your device meets the conditions for Temp Root exploits.
+* **2-Second Background Trigger Monitor**: Tap "Start Monitoring" to jump to your home screen and launch your target exploit app; RootDiagProbe will automatically return to the foreground after 2 seconds to verify if `uid=0` and SELinux states have changed.
+* **Low-Level Environment Overview**: Displays device model, supported ABIs, SELinux enforcement status (`getenforce`), and existing `su` / `KernelSU (ksud)` binary paths.
 
-## ⚠️ 注意事項
-* 本工具僅提供系統環境檢測與相容性診斷，**不包含任何系統漏洞利用或破解功能**。
-* 由於各品牌（如 Samsung Knox 機制）與系統修補日期差異極大，檢測結果僅供玩機測試參考。
+## 📥 How to Download & Use
+1. Go to the **[Releases](../../releases)** section on the right and download the latest `.apk` file.
+2. Install and open **RootDiagProbe** to view your device's system details and Temp Root compatibility verdict.
+3. *(Optional)* To test an exploit tool in real time, tap the monitoring button, launch your target app within 2 seconds, and wait for the app to automatically bring back the updated diagnostic report.
+
+## ⚠️ Disclaimer
+* This application is strictly a **read-only diagnostic and compatibility checker**. It does **not** contain any exploit code, rooting binaries, or system modification capabilities.
+* Compatibility results are for reference only and may vary depending on vendor security mechanisms (such as Samsung Knox).
